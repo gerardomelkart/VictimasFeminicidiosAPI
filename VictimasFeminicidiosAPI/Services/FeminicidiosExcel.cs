@@ -34,11 +34,6 @@ public sealed class FeminicidiosExcel
                     cell.Value = TimeSpan.ParseExact((string)value, @"hh\:mm\:ss", CultureInfo.InvariantCulture);
                     cell.Style.NumberFormat.Format = "hh:mm:ss";
                 }
-                else if (value is DateTime timestamp)
-                {
-                    cell.Value = timestamp;
-                    cell.Style.DateFormat.Format = "yyyy-mm-dd hh:mm:ss";
-                }
                 else if (value is int number) cell.Value = number;
                 else cell.Value = (string)value; // Texto literal, nunca FormulaA1: protege CURP y evita fórmulas.
             }
